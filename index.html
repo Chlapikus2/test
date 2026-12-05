@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101720">
+  <meta name="description" content="Přehled montážní příruby z AutoCADu. Prohlédni si 3D náhled, kótovaný půdorys a stáhni si původní model DWG.">
+  <title>Montážní příruba | CAD přehled</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/plan.js"></script>
+  <script defer src="assets/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#model">Přejít k modelu</a>
+  <header class="top">
+    <div class="container top-row">
+      <a class="brand" href="#model"><span class="brand-mark" aria-hidden="true"></span>CAD přehled</a>
+      <nav aria-label="Na této stránce">
+        <a href="#rozmery">Rozměry</a>
+        <a href="#postup">Postup</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="model" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="eyebrow">Vytvořeno v AutoCADu</p>
+        <h1 id="title">Montážní<br>
+          <span>příruba</span></h1>
+        <p class="intro">Zaoblená deska se středovým průchodem a čtyřmi montážními otvory.</p>
+        <div class="download">
+          <a class="download-button" href="assets/priruba-3D.dwg" download>Stáhnout DWG</a>
+          <span>3D model · 40 kB</span>
+        </div>
+      </div>
+
+      <div class="viewer" aria-label="Pohledy na přírubu">
+        <div class="viewer-bar">
+          <div class="view-tabs" role="tablist" aria-label="Zobrazení" hidden>
+            <button type="button" role="tab" id="tab-3d" aria-controls="view-3d" aria-selected="true">3D náhled</button>
+            <button type="button" role="tab" id="tab-plan" aria-controls="view-plan" aria-selected="false" tabindex="-1">Půdorys</button>
+          </div>
+          <span class="viewer-unit">mm</span>
+        </div>
+        <div class="viewer-stage">
+          <div class="view-panel" id="view-3d">
+            <img class="part" src="assets/priruba-preview.png" alt="Šikmý pohled na přírubu se čtyřmi montážními otvory a středovým průchodem">
+          </div>
+          <div class="view-panel" id="view-plan" hidden>
+            <canvas id="flange-plan" role="img" aria-label="Půdorys příruby 100 × 70 mm. Rozteč středů montážních otvorů je 80 × 50 mm. Všechny rozměry jsou uvedeny pod náhledem.">Kótovaný půdorys příruby. Rozměry jsou uvedeny v tabulce pod náhledem.</canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="details">
+      <section id="rozmery" class="detail-card" aria-labelledby="dimensions-title">
+        <div class="section-heading">
+          <h2 id="dimensions-title">Rozměry</h2>
+          <span>V milimetrech</span>
+        </div>
+        <dl class="dimensions">
+          <div><dt>Šířka × výška × tloušťka</dt><dd>100 × 70 × 8</dd></div>
+          <div><dt>Zaoblení rohů</dt><dd>R8</dd></div>
+          <div><dt>Středový otvor</dt><dd>⌀32</dd></div>
+          <div><dt>Montážní otvory</dt><dd>4 × ⌀6,5</dd></div>
+          <div><dt>Rozteč montážních otvorů</dt><dd>80 × 50</dd></div>
+        </dl>
+      </section>
+
+      <section id="postup" class="detail-card" aria-labelledby="steps-title">
+        <div class="section-heading"><h2 id="steps-title">Jak vznikla</h2></div>
+        <ol class="steps">
+          <li><div><h3>Obrys</h3><p>Uzavřená křivka ze čtyř úseček a čtyř oblouků R8.</p></div></li>
+          <li><div><h3>Vysunutí</h3><p>Příkaz <code>EXTRUDE</code> vytvořil těleso o tloušťce 8 mm.</p></div></li>
+          <li><div><h3>Otvory</h3><p>Příkaz <code>SUBTRACT</code> odečetl pět válců skrz celou desku.</p></div></li>
+        </ol>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
